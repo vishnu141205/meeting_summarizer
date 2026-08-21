@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meeting Summarizer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="background-shape"></div>
+  <main class="container">
+    <section class="hero">
+      <h1>Meeting Summarizer</h1>
+      <p>Upload audio, get transcript, key decisions, and action items.</p>
+    </section>
+
+    <section class="card">
+      <form id="uploadForm">
+        <label for="audio_file">Meeting Audio</label>
+        <input id="audio_file" name="audio_file" type="file" accept=".mp3,.wav,.m4a,.mp4,.flac,.ogg" required />
+
+        <label for="language">Language Code</label>
+        <input id="language" name="language" type="text" value="en" placeholder="en" />
+
+        <button type="submit">Transcribe and Summarize</button>
+      </form>
+
+      <p id="status" class="status"></p>
+    </section>
+
+    <section id="result" class="card hidden">
+      <h2>Summary</h2>
+      <pre id="summaryText" class="block"></pre>
+
+      <h2>Action Items</h2>
+      <ul id="actionItems"></ul>
+
+      <h2>Transcript</h2>
+      <pre id="transcriptText" class="block transcript"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Recent Meetings</h2>
+      <ul id="meetingsList"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

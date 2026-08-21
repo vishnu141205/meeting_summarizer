@@ -1,0 +1,12 @@
+from faster_whisper import WhisperModel
+
+from app.config import WHISPER_COMPUTE_TYPE, WHISPER_MODEL_SIZE
+
+
+class Transcriber:
+    def __init__(self) -> None:
+        self.model = WhisperModel(WHISPER_MODEL_SIZE, compute_type=WHISPER_COMPUTE_TYPE)
+
+    def transcribe(self, audio_path: str, language: str = "en") -> str:
+        segments, _ = self.model.transcribe(audio_path, language=language, vad_filter=True)
+        return " ".join(segment.text.strip() for segment in segments if segment.text).strip()

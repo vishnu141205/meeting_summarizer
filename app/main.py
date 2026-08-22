@@ -78,8 +78,8 @@ async def process_meeting(
         raise HTTPException(
             status_code=503,
             detail=(
-                "LLM service unavailable. Ensure Ollama is running and model is pulled. "
-                "Example: ollama pull llama3.1:8b"
+                "LLM service unavailable. Ensure Ollama is running and a completion model is installed. "
+                "Try: ollama pull qwen2.5:3b"
             ),
         ) from exc
     except json.JSONDecodeError as exc:

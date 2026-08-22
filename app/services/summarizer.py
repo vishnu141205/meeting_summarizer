@@ -99,6 +99,9 @@ class Summarizer:
             )
 
         if not action_items:
+            action_items = self._extract_transcript_action_items(normalized_transcript)
+
+        if not action_items:
             action_items = [ActionItem(task="No explicit action items found in transcript.")]
 
         return summary, action_items
@@ -125,6 +128,18 @@ class Summarizer:
         return re.sub(r"\s+", " ", text).strip()
 
     def _normalize_summary(self, summary: str, transcript: str) -> str:
+        if isinstance(summary, dict):
+            sections = []
+            for name in ["Overview", "Key Decisions", "Risks", "Open Questions"]:
+                value = summary.get(name) or summary.get(name.lower())
+                if isinstance(value, list):
+                    value = "\n".join(f"- {item}" for item in value)
+                if value:
+                    sections.append(f"{name}:\n{value}")
+            summary = "\n\n".join(sections)
+        elif not isinstance(summary, str):
+            summary = ""
+
         cleaned = self._normalize_whitespace(summary)
         if not cleaned or self._looks_placeholder(cleaned):
             return self._fallback_summary(transcript)
@@ -227,6 +242,26 @@ class Summarizer:
             r"\bdue\b",
         ]
         return any(re.search(pattern, transcript_lower) for pattern in cues)
+
+    def _extract_transcript_action_items(self, transcript: str) -> List[ActionItem]:
+        action_items: List[ActionItem] = []
+        patterns = [
+            r"\bthe ask would be to\s+([^.!?]+)",
+            r"\b(?:can you|please)\s+(comment on the issue[^.!?]*)",
+        ]
+
+        for pattern in patterns:
+            for match in re.finditer(pattern, transcript, flags=re.IGNORECASE):
+                task = match.group(1).strip(" ,")
+                if not task or self._is_low_value_task(task):
+                    continue
+                if not self._is_task_grounded(task, transcript):
+                    continue
+                if any(item.task.lower() == task.lower() for item in action_items):
+                    continue
+                action_items.append(ActionItem(task=task))
+
+        return action_items
 
     def _normalize_owner(self, owner: str, transcript: str) -> str:
         if not owner:

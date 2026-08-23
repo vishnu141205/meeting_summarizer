@@ -5,6 +5,18 @@ const summaryText = document.getElementById("summaryText");
 const transcriptText = document.getElementById("transcriptText");
 const actionItemsEl = document.getElementById("actionItems");
 const meetingsListEl = document.getElementById("meetingsList");
+const newMeetingButton = document.getElementById("newMeetingButton");
+
+newMeetingButton.addEventListener("click", () => {
+  form.reset();
+  summaryText.textContent = "";
+  transcriptText.textContent = "";
+  actionItemsEl.innerHTML = "";
+  resultEl.classList.add("hidden");
+  statusEl.textContent = "";
+  document.getElementById("audio_file").focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 async function loadMeetings() {
   try {
@@ -24,11 +36,42 @@ async function loadMeetings() {
     meetings.forEach((meeting) => {
       const li = document.createElement("li");
       const createdAt = new Date(meeting.created_at).toLocaleString();
-      li.textContent = `#${meeting.id} - ${meeting.original_filename} (${createdAt})`;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "history-button";
+      button.textContent = `#${meeting.id} - ${meeting.original_filename} (${createdAt})`;
+      button.addEventListener("click", () => loadMeeting(meeting.id));
+      li.appendChild(button);
       meetingsListEl.appendChild(li);
     });
   } catch (_) {
     meetingsListEl.innerHTML = "<li>Could not load meeting history.</li>";
+  }
+}
+
+async function loadMeeting(meetingId) {
+  statusEl.textContent = "Loading meeting history...";
+
+  try {
+    const response = await fetch(`/api/meetings/${meetingId}`);
+    const payload = await response.json();
+    if (!response.ok) {
+      throw new Error(payload.detail || "Could not load meeting");
+    }
+
+    summaryText.textContent = payload.summary;
+    transcriptText.textContent = payload.transcript;
+    actionItemsEl.innerHTML = "";
+    payload.action_items.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = `${item.task} | Owner: ${item.owner} | Due: ${item.due_date}`;
+      actionItemsEl.appendChild(li);
+    });
+
+    resultEl.classList.remove("hidden");
+    statusEl.textContent = `Loaded meeting #${meetingId}.`;
+  } catch (error) {
+    statusEl.textContent = error.message;
   }
 }
 

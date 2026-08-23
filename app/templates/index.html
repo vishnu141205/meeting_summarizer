@@ -14,35 +14,42 @@
       <p>Upload audio, get transcript, key decisions, and action items.</p>
     </section>
 
-    <section class="card">
-      <form id="uploadForm">
-        <label for="audio_file">Meeting Audio</label>
-        <input id="audio_file" name="audio_file" type="file" accept=".mp3,.wav,.m4a,.mp4,.flac,.ogg" required />
+    <div class="app-layout">
+      <aside class="history-sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-mark">M</span>
+          <strong>Meeting AI</strong>
+        </div>
+        <button id="newMeetingButton" class="new-meeting-button" type="button">+ <span>New meeting</span></button>
+        <h2>Recent</h2>
+        <ul id="meetingsList"></ul>
+      </aside>
 
-        <label for="language">Language Code</label>
-        <input id="language" name="language" type="text" value="en" placeholder="en" />
+      <div class="workspace">
+        <section class="card">
+          <form id="uploadForm">
+            <label for="audio_file">Meeting Audio</label>
+            <input id="audio_file" name="audio_file" type="file" accept=".mp3,.wav,.m4a,.mp4,.flac,.ogg" required />
+            <p class="upload-help">Supported files: MP3, WAV, M4A, MP4, FLAC, or OGG. Maximum size: 100 MB.</p>
 
-        <button type="submit">Transcribe and Summarize</button>
-      </form>
+            <button type="submit">Transcribe and Summarize</button>
+          </form>
 
-      <p id="status" class="status"></p>
-    </section>
+          <p id="status" class="status"></p>
+        </section>
 
-    <section id="result" class="card hidden">
-      <h2>Summary</h2>
-      <pre id="summaryText" class="block"></pre>
+        <section id="result" class="card hidden">
+          <h2>Summary</h2>
+          <pre id="summaryText" class="block"></pre>
 
-      <h2>Action Items</h2>
-      <ul id="actionItems"></ul>
+          <h2>Action Items</h2>
+          <ul id="actionItems"></ul>
 
-      <h2>Transcript</h2>
-      <pre id="transcriptText" class="block transcript"></pre>
-    </section>
-
-    <section class="card">
-      <h2>Recent Meetings</h2>
-      <ul id="meetingsList"></ul>
-    </section>
+          <h2>Transcript</h2>
+          <pre id="transcriptText" class="block transcript"></pre>
+        </section>
+      </div>
+    </div>
   </main>
 
   <script src="/static/app.js"></script>

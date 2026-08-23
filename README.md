@@ -20,7 +20,7 @@ A full-stack meeting summarizer that:
 
 - Backend: FastAPI
 - ASR: `faster-whisper` (local, free)
-- LLM: Ollama (`llama3.1:8b`, local, free)
+- LLM: Ollama (`qwen2.5:3b`, local, free)
 - Storage: SQLite
 - Frontend: HTML/CSS/JS with Jinja template
 
@@ -62,7 +62,7 @@ pip install -r requirements.txt
 4. Install Ollama and pull a free model:
 
 ```bash
-ollama pull llama3.1:8b
+ollama pull qwen2.5:3b
 ```
 
 5. Start Ollama locally:
@@ -85,7 +85,7 @@ Open:
 - `POST /api/process`
   - Form fields:
     - `audio_file`: audio upload (`.mp3`, `.wav`, `.m4a`, `.mp4`, `.flac`, `.ogg`)
-    - `language`: Whisper language code (default `en`)
+  - Audio is transcribed and summarized in English.
 - `GET /api/meetings`
 - `GET /api/meetings/{meeting_id}`
 

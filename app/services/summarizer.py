@@ -42,6 +42,8 @@ class Summarizer:
         prompt = (
             "You are an expert meeting assistant. "
             "Use ONLY information explicitly present in the transcript. "
+            "The transcript is in English. Write the summary and action-item values in clear English. "
+            "Keep the JSON property names in English. "
             "Do not invent owners, dates, tasks, decisions, or risks. "
             "If details are missing, clearly say they are not specified. "
             "Return strict JSON only with this schema:\n"
@@ -201,10 +203,7 @@ class Summarizer:
 
     def _is_task_grounded(self, task: str, transcript: str) -> bool:
         transcript_lower = transcript.lower()
-        if not self._transcript_has_action_cues(transcript_lower):
-            return False
-
-        task_tokens = re.findall(r"[a-zA-Z]{4,}", task.lower())
+        task_tokens = re.findall(r"\S+", task.lower())
         if not task_tokens:
             return False
 
@@ -226,7 +225,8 @@ class Summarizer:
             return False
 
         matches = sum(1 for token in significant if token in transcript_lower)
-        return matches >= 2 or (matches / len(significant)) >= 0.5
+        has_action_cue = self._transcript_has_action_cues(transcript_lower)
+        return (has_action_cue and matches >= 2) or (matches / len(significant)) >= 0.5
 
     def _transcript_has_action_cues(self, transcript_lower: str) -> bool:
         cues = [

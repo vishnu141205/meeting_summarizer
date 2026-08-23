@@ -3,7 +3,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import requests
-from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -52,7 +52,6 @@ def get_meeting_by_id(meeting_id: int) -> MeetingResponse:
 @app.post("/api/process", response_model=MeetingResponse)
 async def process_meeting(
     audio_file: UploadFile = File(...),
-    language: str = Form("en"),
 ) -> MeetingResponse:
     extension = Path(audio_file.filename or "audio").suffix.lower()
     if extension not in {".mp3", ".wav", ".m4a", ".mp4", ".flac", ".ogg"}:
@@ -68,7 +67,7 @@ async def process_meeting(
     stored_path.write_bytes(content)
 
     try:
-        transcript = transcriber.transcribe(str(stored_path), language=language)
+        transcript = transcriber.transcribe(str(stored_path), language="en")
         if not transcript:
             raise HTTPException(status_code=422, detail="No speech content detected in audio")
 

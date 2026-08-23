@@ -7,7 +7,7 @@ A full-stack meeting summarizer that:
 - Stores processed results in SQLite
 - Provides a frontend to upload files and view outputs
 
-## Why This Matches the Assignment
+## Uses
 
 - Input: Meeting audio files
 - Output: Transcript + summary + action items
@@ -23,6 +23,16 @@ A full-stack meeting summarizer that:
 - LLM: Ollama (`qwen2.5:3b`, local, free)
 - Storage: SQLite
 - Frontend: HTML/CSS/JS with Jinja template
+
+## Demo Video
+
+[Watch the Meeting Summarizer demo](https://drive.google.com/file/d/1x8yCW2leNBCbbWjl4ePuQJlbllyWrLuT/view?usp=sharing)
+
+The video shows the following:
+1. Upload an audio file
+2. Generated transcript, summary, and action items
+3. Saved files in `outputs/`
+4. Recent meetings list updating
 
 ## Project Structure
 
@@ -105,24 +115,6 @@ For each processed meeting:
 - Transcript saved to `outputs/meeting_<id>_transcript.txt`
 - Summary + action items saved to `outputs/meeting_<id>_summary.txt`
 - Full record stored in SQLite: `meeting_summarizer.db`
-
-## Submission Checklist Mapping
-
-- Keep branch as `main`
-- Do not commit `.env`, `node_modules`, virtualenv, or build artifacts
-- Repo is lightweight and downloadable
-- Include README and project code only
-
-## Demo Video (Suggested)
-
-[Watch the Meeting Summarizer demo](https://drive.google.com/file/d/1x8yCW2leNBCbbWjl4ePuQJlbllyWrLuT/view?usp=sharing)
-
-Record a 2-4 minute video showing:
-1. App start (`python run.py`)
-2. Upload an audio file
-3. Generated transcript, summary, and action items
-4. Saved files in `outputs/`
-5. Recent meetings list updating
 
 ## Notes
 

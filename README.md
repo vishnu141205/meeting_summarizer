@@ -115,6 +115,8 @@ For each processed meeting:
 
 ## Demo Video (Suggested)
 
+[Watch the Meeting Summarizer demo](https://drive.google.com/file/d/1x8yCW2leNBCbbWjl4ePuQJlbllyWrLuT/view?usp=sharing)
+
 Record a 2-4 minute video showing:
 1. App start (`python run.py`)
 2. Upload an audio file
